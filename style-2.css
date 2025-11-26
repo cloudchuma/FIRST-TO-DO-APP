@@ -1,0 +1,303 @@
+/* Base: warm beige background, clean typography */
+:root {
+    /* Theme colors */
+    --royal-blue: #4169e1;
+    --powder-blue: #87ceeb;
+    --warm-beige: #f5f5dc;
+    --ink: #1f2430;
+    --muted: #6b7280;
+    --white: #ffffff;
+
+    /* Shadows and radii */
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --radius: 14px;
+}
+
+/* Reset spacing for consistency */
+* {
+    box-sizing: border-box;
+}
+
+/* Page background and typography */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--warm-beige) 0%, #fff7ea 100%);
+}
+
+/* Header styling */
+.app-header {
+    padding: 32px 20px 12px;
+    text-align: center;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: var(--royal-blue);
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Main two-column layout */
+.layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    /* left slightly wider */
+    gap: 20px;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Card component */
+.card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    border: 3px solid var(--powder-blue);
+}
+
+.card-title {
+    margin: 0 0 12px;
+    color: var(--royal-blue);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Inputs and labels */
+.label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 8px 0 6px;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--powder-blue);
+    background: #f9fdff;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.input:focus {
+    border-color: var(--royal-blue);
+}
+
+/* Radio mode row */
+.mode-row {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0 8px;
+}
+
+.radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+/* Grid for paired inputs */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Buttons */
+.btn {
+    margin-top: 12px;
+    display: inline-block;
+    background: var(--royal-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: transform 0.03s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    background: #315bd9;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(65, 105, 225, 0.28);
+}
+
+.btn-outline {
+    background: #f0f7ff;
+    color: var(--royal-blue);
+    border: 2px solid var(--royal-blue);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: #e6f1ff;
+}
+
+/* Lists */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list.ordered {
+    counter-reset: item;
+}
+
+.list.ordered li::before {
+    counter-increment: item;
+    content: counters(item, ".") ". ";
+    font-weight: 700;
+    color: var(--royal-blue);
+    margin-right: 6px;
+}
+
+/* List items */
+.item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    background: #eef8ff;
+    border: 2px dashed var(--powder-blue);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.item-title {
+    font-weight: 600;
+}
+
+.item-meta {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.item-controls {
+    display: flex;
+    gap: 8px;
+}
+
+/* Twinkle animation for active items */
+.twinkle {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Strike-through for completed */
+.done {
+    text-decoration: line-through;
+    color: #8b8b8b;
+}
+
+/* Progress bar (global and per-item) */
+.progress {
+    width: 100%;
+    height: 18px;
+    border-radius: 10px;
+    border: 2px solid var(--royal-blue);
+    background: #fafafa;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--royal-blue);
+    color: #ffffff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stats text */
+.stats-text {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Popup notification styles */
+.popup-container {
+    position: relative;
+    margin-top: 12px;
+}
+
+.popup {
+    background: var(--royal-blue);
+    color: #ffffff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+    box-shadow: var(--shadow);
+    animation: fadeout 5s forwards;
+}
+
+@keyframes fadeout {
+    0% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Panels */
+.left-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Hint text */
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Set character encoding -->
+    <meta charset="UTF-8">
+    <!-- Make page responsive on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title -->
+    <title>My Future To-Do (Two-Column)</title>
+    <!-- Link external CSS -->
+    <link rel="stylesheet" href="style-2.css">
+</head>
+
+<body>
+    <!-- App header -->
+    <header class="app-header">
+        <h1>My Future To-Do</h1>
+        <p class="subtitle">Plan ahead. Track progress. Celebrate wins.</p>
+    </header>
+
+    <!-- Main two-column layout -->
+    <main class="layout">
+        <!-- Left column: inputs, ongoing, completed, global progress -->
+        <section class="left-panel">
+            <!-- Input card -->
+            <div class="card">
+                <h2 class="card-title">Add a new event</h2>
+
+                <!-- Task title input -->
+                <label class="label" for="titleInput">Title</label>
+                <input id="titleInput" class="input" type="text" placeholder="e.g., Buy a land">
+
+                <!-- Scheduling mode: exact date/time OR relative -->
+                <div class="mode-row">
+                    <label class="radio">
+                        <input type="radio" name="scheduleMode" id="modeExact" checked>
+                        <span>Exact date/time</span>
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="scheduleMode" id="modeRelative">
+                        <span>In X time</span>
+                    </label>
+                </div>
+
+                <!-- Exact date/time inputs -->
+                <div id="exactWrap" class="grid">
+                    <div>
+                        <label class="label" for="dateInput">Date</label>
+                        <input id="dateInput" class="input" type="date">
+                    </div>
+                    <div>
+                        <label class="label" for="timeInput">Time</label>
+                        <input id="timeInput" class="input" type="time" placeholder="Optional">
+                    </div>
+                </div>
+
+                <!-- Relative time inputs -->
+                <div id="relativeWrap" class="grid hidden">
+                    <div>
+                        <label class="label" for="amountInput">Amount</label>
+                        <input id="amountInput" class="input" type="number" min="1" placeholder="e.g., 45">
+                    </div>
+                    <div>
+                        <label class="label" for="unitSelect">Unit</label>
+                        <select id="unitSelect" class="input">
+                            <option value="seconds">Seconds</option>
+                            <option value="minutes">Minutes</option>
+                            <option value="hours">Hours</option>
+                            <option value="days">Days</option>
+                            <option value="months">Months (≈30 days)</option>
+                            <option value="years">Years (365 days)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Add button -->
+                <button id="addBtn" class="btn">Add event</button>
+
+                <!-- Helpful note -->
+                <p class="hint">Tip: Use relative time to test popups and sound right now (e.g., 15 seconds).</p>
+            </div>
+
+            <!-- Ongoing events card -->
+            <div class="card">
+                <h2 class="card-title">Ongoing events</h2>
+                <ul id="ongoingList" class="list"></ul>
+            </div>
+
+            <!-- Completed events card -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">Completed events</h2>
+                    <button id="clearCompletedBtn" class="btn btn-outline">Clear completed</button>
+                </div>
+                <ul id="completedList" class="list"></ul>
+            </div>
+
+            <!-- Overall progress card -->
+            <div class="card">
+                <h2 class="card-title">Overall progress</h2>
+                <div class="progress">
+                    <div id="overallBar" class="progress-bar">0%</div>
+                </div>
+                <p id="statsText" class="stats-text">0 completed out of 0 total</p>
+            </div>
+
+            <!-- Popup notifications area -->
+            <div id="popupContainer" class="popup-container"></div>
+        </section>
+
+        <!-- Right column: upcoming timeline with countdowns -->
+        <section class="right-panel">
+            <div class="card">
+                <h2 class="card-title">Upcoming events</h2>
+                <ol id="upcomingList" class="list ordered"></ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- Completion sound (short beep) -->
+    <audio id="alertSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+
+    <!-- Link external JS -->
+    <script src="app-2.js"></script>
+</body>
+
+</html>
